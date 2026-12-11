@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+   Coco — global base styles
+   Warm cream canvas, cocoa text, and mobile-app ergonomics.
+   --------------------------------------------------------------------------- */
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-cream text-cocoa font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    /* Prevent sticky headers feeling sluggish while momentum scrolling. */
+    overscroll-behavior-y: none;
+  }
+
+  /* Kill the grey flash on tap for a native app feel. */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    letter-spacing: -0.01em;
+  }
+
+  button {
+    @apply select-none;
+  }
+
+  /* Nicer, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid theme('colors.coral');
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* The app shell container — full-bleed so the desktop 3-column layout can
+     breathe; the mobile bottom nav still pins to its own max-width bar. */
+  .app-frame {
+    @apply relative mx-auto flex min-h-screen w-full flex-col bg-cream;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+
+  /* Pill-shaped chips used for tags, filters and quick stats. */
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-white px-3 py-1 text-xs font-semibold text-taupe;
+  }
+
+  .chip-active {
+    @apply border-coral bg-coral text-white;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-transform active:scale-[0.97];
+  }
+
+  .btn-primary {
+    @apply btn bg-coral text-white shadow-soft hover:brightness-105;
+  }
+
+  .btn-ghost {
+    @apply btn border border-line bg-white text-cocoa hover:bg-cream;
+  }
+
+  .section-title {
+    @apply mb-3 flex items-center justify-between px-1 text-sm font-bold uppercase tracking-wide text-taupe;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbars on horizontal chip rows while keeping scroll. */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Respect iOS safe areas for the fixed top/bottom chrome. */
+  .pt-safe {
+    padding-top: env(safe-area-inset-top);
+  }
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Boot splash — light-sweep shimmer gliding across the KOKO logo mark.
+   The overlay is clipped to the mark's rounded shape by its parent.
+   --------------------------------------------------------------------------- */
+@keyframes koko-sheen {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(120%);
+  }
+}
+
+.koko-sheen {
+  animation: koko-sheen 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .koko-sheen {
+    animation: none;
+  }
+}
