@@ -1,14 +1,13 @@
 // ---------------------------------------------------------------------------
 // KOKO — root application
 // Auth-first: signed-out visitors get the Sign In / Create Account screen;
-// signed-in users get the Facebook-style three-column shell (top nav bar,
-// left shortcuts sidebar, centre feed, right rail) that collapses to a
-// single scrollable column with a bottom navigation bar on mobile.
+// signed-in users get a two-column shell (top nav bar, centre feed, right
+// rail) that collapses to a single scrollable column with a bottom
+// navigation bar on mobile. Section shortcuts live in the ☰ drawer.
 // ---------------------------------------------------------------------------
 import { useEffect, useState } from 'react'
 import { BottomNav } from './components/BottomNav'
 import { Header } from './components/Header'
-import { LeftSidebar } from './components/LeftSidebar'
 import { MentionToast } from './components/MentionToast'
 import { RightRail } from './components/RightRail'
 import type { NavKey } from './components/nav'
@@ -67,14 +66,9 @@ export default function App() {
 
       {/* Main scroll region. The `pb-*` clears the fixed mobile bottom nav so
           the last card / the Settings "Log Out" button is never overlapped. */}
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 justify-center gap-6 px-3 pb-24 pt-4 lg:px-6 lg:pb-8">
-        {/* Left sidebar — desktop shortcuts */}
-        <aside className="hidden w-[264px] shrink-0 lg:block">
-          <div className="sticky top-20">
-            <LeftSidebar active={tab} onNavigate={setTab} />
-          </div>
-        </aside>
-
+      {/* Section shortcuts now live in the ☰ drawer, so the centre feed and
+          right rail simply centre themselves in the reclaimed space. */}
+      <div className="mx-auto flex w-full max-w-[1200px] flex-1 justify-center gap-6 px-3 pb-24 pt-4 lg:px-6 lg:pb-8">
         {/* Centre column — stories, composer and the live feed */}
         <main className="w-full min-w-0 max-w-[680px] flex-1">
           {tab === 'home' && <HomePage onNavigate={setTab} />}
